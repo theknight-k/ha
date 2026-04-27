@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiya Mathematics Assignment – Complete Solutions</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [
+                    ['$', '$'],
+                    ['\\(', '\\)']
+                ],
+                displayMath: [
+                    ['$$', '$$'],
+                    ['\\[', '\\]']
+                ],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+    <style>
+        :root {
+            --bg: #faf9f6;
+            --card-bg: #ffffff;
+            --text: #1a1a2e;
+            --text-light: #4a4a5e;
+            --accent: #3a5068;
+            --accent-light: #5c7a99;
+            --gold: #b8944e;
+            --border: #e0dcd5;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 14px;
+            --radius-sm: 8px;
+            --font-serif: 'Georgia', 'Times New Roman', 'Cormorant Garamond', 'Palatino', serif;
+            --font-sans: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .header {
+            background: linear-gradient(160deg, #1e2c3a 0%, #2c4053 40%, #3a5068 100%);
+            color: #f0e9db;
+            padding: 3.5rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 20% 80%, rgba(184, 148, 78, 0.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 20%, rgba(92, 122, 153, 0.10) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .header-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .header h1 {
+            font-family: var(--font-serif);
+            font-size: 2.4rem;
+            font-weight: 400;
+            letter-spacing: 0.03em;
+        }
+        .header .subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.75;
+        }
+        .divider-line {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 1rem auto 0;
+            border-radius: 1px;
+            opacity: 0.7;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.8rem;
+            overflow: hidden;
+            transition: box-shadow var(--transition), border-color var(--transition);
+        }
+        .question-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: #cec9bf;
+        }
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.2rem 1.5rem;
+            background: #fdfdfc;
+            border-bottom: 1px solid var(--border);
+        }
+        .question-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+        .question-header h2 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--accent);
+            letter-spacing: 0.01em;
+        }
+        .card-body {
+            padding: 1.5rem 1.8rem 1.6rem;
+        }
+        .original-question {
+            background: #f9f7f2;
+            border-left: 3px solid var(--gold);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 1rem 1.3rem;
+            margin-bottom: 1.8rem;
+            font-style: italic;
+            color: #5c4a2e;
+        }
+        .solution-label {
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            margin-bottom: 0.7rem;
+            display: block;
+        }
+        .answer-box {
+            display: inline-block;
+            background: #f6f3ec;
+            border: 1px solid #dbd5c9;
+            border-radius: 6px;
+            padding: 0.35rem 0.9rem;
+            font-weight: 600;
+            color: #3a2f1f;
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            margin: 0.15rem 0.2rem;
+        }
+        .highlight-box {
+            background: #fdfaf3;
+            border-left: 3px solid var(--gold);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 0.9rem 1.2rem;
+            margin: 0.8rem 0;
+            font-style: italic;
+            color: #5c4a2e;
+        }
+
+        .graph-wrapper {
+            background: #fcfcfb;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.8rem;
+            margin-top: 1.2rem;
+            text-align: center;
+            overflow-x: auto;
+        }
+        .graph-wrapper svg {
+            max-width: 100%;
+            height: auto;
+        }
+        .graph-caption {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 0.5rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #999;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            border-top: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .card-body {
+                padding: 1.2rem 1rem;
+            }
+            .question-header {
+                padding: 1rem;
+                gap: 0.5rem;
+            }
+            .question-number {
+                width: 34px;
+                height: 34px;
+                font-size: 0.9rem;
+            }
+            .question-header h2 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-icon">📐</div>
+        <h1>Kiya Mathematics Assignment</h1>
+        <p class="subtitle">Complete Solutions &middot; Questions 1 to 10</p>
+        <div class="divider-line"></div>
+    </header>
+
+    <main class="container">
+
+        <!-- Question 1 -->
+        <article class="question-card">
+            <div class="question-header">
+                <span class="question-number">1</span>
+                <h2>French &amp; Latin Enrollment</h2>
+            </div>
+            <div class="card-body">
+                <div class="original-question">
+                    <p>At Buford Prep School, 253 students are enrolled in French, and 112 students are enrolled in Latin. 23 students are enrolled in both Latin and French. If there are 530 students at Buford Prep School, how many students are enrolled in neither French nor Latin?</p>
+                </div>
+                <span class="solution-label">Solution</span>
+                <p>
+                    Using the inclusion–exclusion principle:
+                    $$|F \cup L| = |F| + |L| - |F \cap L| = 253 + 112 - 23 = 342$$
+                </p>
+                <p>Students in neither: $$530 - 342 = \boxed{188}$$</p>
+            </div>
+        </article>
+
+        <!-- Question 2 -->
+        <article class="question-card">
+            <div class="question-header">
+                <span class="question-number">2</span>
+                <h2>Ages of Dawit &amp; Meseret</h2>
+            </div>
+            <div class="card-body">
+                <div class="original-question">
+                    <p>Dawit's present age is 10 years more than Meseret's present age. In 5 years Meseret's age will be three-fifth of Dawit's age. What are their present ages?</p>
+                </div>
+                <span class="solution-label">Solution</span>
+                <p>Let Meseret's present age = $x$. Then Dawit's = $x+10$.</p>
+                <p>In 5 years:&ensp;$x+5 = \frac{3}{5}\big((x+10)+5\big) = \frac{3}{5}(x+15)$</p>
+                <p>Multiply by 5:&ensp;$5x + 25 = 3x + 45 \;\Rightarrow\; 2x = 20 \;\Rightarrow\; x = 10$.</p>
+                <p>
+                    <span class="answer-box">Meseret = 10 years</span>
+                    <span class="answer-box">Dawit = 20 years</span>
+                </p>
+            </div>
+        </article>
+
+        <!-- Question 3 -->
+        <article class="question-card">
+            <div class="question-header">
+                <span class="question-number">3</span>
+                <h2>Meron's Coin Collection</h2>
+            </div>
+            <div class="card-body">
+                <div class="original-question">
+                    <p>Suppose that Meron has 150 coins consisting of pennies, nickels, and dimes. The number of nickels she has is 10 less than twice the number of pennies; the number of dimes she has is 20 less than three times the number of pennies. How many coins of each kind does she have?</p>
+                </div>
+                <span class="solution-label">Solution</span>
+                <p>Let pennies = $p$, nickels = $n$, dimes = $d$.&ensp; $n = 2p-10$, $d = 3p-20$.</p>
+                <p>Total: $$p + (2p-10) + (3p-20) = 6p - 30 = 150 \;\Rightarrow\; 6p = 180 \;\Rightarrow\; p = 30$$</p>
+                <p>
+                    <span class="answer-box">30 pennies</span>
+                    <span class="answer-box">50 nickels</span>
+                    <span class="answer-box">70 dimes</span>
+                </p>
+            </div>
+        </article>
+
+        <!-- Question 4 -->
+        <article class="question-card">
+            <div class="question-header">
+                <span class="question-number">4</span>
+                <h2>Prime Relation on $\{1,\dots,9\}$</h2>
+            </div>
+            <div class="card-body">
+                <div class="original-question">
+                    <p>Find $R$ where $R$ is a relation on $\mathrm{A} = \{1,2,3,4,5,6,7,8,9\}$ defined by $\mathrm{R} = \{(a,b):\mathrm{b}^{a} + \mathrm{ab} \text{ is prime}\}$.</p>
+                </div>
+                <span class="solution-label">Solution</span>
+                <p>Factor: $b^a + ab = b(b^{a-1} + a)$. A product of two integers is prime only if one factor equals $1$.</p>
+                <ul>
+                    <li><strong>If $b=1$:</strong> expression $= a+1$, which is prime when $a+1$ is prime ($a=1,2,4,6$). Pairs: $(1,1), (2,1), (4,1), (6,1)$.</li>
+                    <li><strong>If $b>1$:</strong> both factors $\ge 2$ → product composite.</li>
+                </ul>
+                <p class="highlight-box">$$R = \boxed{\{(1,1),\;(2,1),\;(4,1),\;(6,1)\}}$$</p>
+            </div>
+        </article>
+
+        <!-- Question 5 -->
+        <article class="question-card">
+            <div class="question-header">
+                <span class="question-number">5</span>
+                <h2>Completing the Square</h2>
+            </div>
+            <div class="card-body">
+                <div class="original-question">
+                    <p>For what values of $a$ and $b$ is $\mathrm{x}^{2} - 10\mathrm{x} + 39 = (\mathrm{x} - \mathrm{a})^{2} + \mathrm{b}$ ? Show your steps clearly.</p>
+                </div>
+                <span class="solution-label">Solution</span>
+                <p>
+                    $$(x-a)^2 + b = x^2 - 2ax + a^2 + b$$
+                    Compare coefficients with $x^2 - 10x + 39$:
+                </p>
+                <ul>
+                    <li>Coefficient of $x$: $-2a = -10 \Rightarrow a = 5$</li>
+                    <li>Constant term: $a^2 + b = 39 \Rightarrow 25 + b = 39 \Rightarrow b = 14$</li>
+                </ul>
+                <p><span class="answer-box">$a = 5$</span> <span class="answer-box">$b = 14$</span></p>
+            </div>
+        </article>
+
+        <!-- Question 6 -->
+        <article class="question-card">
+            <div class="question-header">
+                <span class="question-number">6</span>
+                <h2>Rational Function Analysis &amp; Graph</h2>
+            </div>
+            <div class="card-body">
+                <div class="original-question">
+                    <p>Given $\mathrm{r}(\mathrm{x}) = \frac{\mathrm{x}^{3} + \mathrm{x}^{2} - 4\mathrm{x} - 4}{\mathrm{x}^{3} - \mathrm{x}^{2} - 8\mathrm{x} + 12}$ find the domain, write the simplified form, compute the intercepts, asymptotes, points of discontinuities, and sketch the graph. Discuss behaviour of graph near its asymptotes and for large values of $|\mathbf{x}|$.</p>
+                </div>
+                <span class="solution-label">Solution</span>
+                <p><strong>Factor numerator:</strong> $x^3+x^2-4x-4 = (x+1)(x-2)(x+2)$</p>
+                <p><strong>Factor denominator:</strong> $x^3-x^2-8x+12 = (x-2)^2(x+3)$</p>
+                <p><strong>Simplified form:</strong> $$r(x) = \frac{(x+1)(x-2)(x+2)}{(x-2)^2(x+3)} = \frac{(x+1)(x+2)}{(x-2)(x+3)},\quad x \neq -3,2$$</p>
+                <ul>
+                    <li><strong>Domain:</strong> $\mathbb{R} \setminus \{-3,\,2\}$</li>
+                    <li><strong>$x$-intercepts:</strong> $x=-1,-2$ &ensp; <strong>$y$-intercept:</strong> $r(0)=-\frac13$</li>
+                    <li><strong>Vertical asymptotes:</strong> $x=-3$, $x=2$ (non‑removable)</li>
+                    <li><strong>Horizontal asymptote:</strong> $y=1$</li>
+                    <li><strong>Discontinuities:</strong> both are non‑removable (vertical asymptotes)</li>
+                </ul>
+                <p><strong>Behaviour:</strong> As $x\to\pm\infty$, $r(x)\to 1$. Near $x=2$ and $x=-3$, $r(x)\to\pm\infty$ depending on side.</p>
+
+                <!-- SVG Graph -->
+                <div class="graph-wrapper">
+                    <svg viewBox="-80 -80 660 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graph of r(x) = (x+1)(x+2)/((x-2)(x+3))">
+                        <defs>
+                            <clipPath id="clipGraph">
+                                <rect x="0" y="0" width="500" height="280"/>
+                            </clipPath>
+                            <linearGradient id="bgGrid" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#f9f8f5"/>
+                                <stop offset="100%" stop-color="#fefefd"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="0" y="0" width="500" height="280" fill="url(#bgGrid)" stroke="#d9d4c8" stroke-width="1" rx="4"/>
+                        <g stroke="#e8e3d8" stroke-width="0.6" stroke-dasharray="4,4">
+                            <line x1="0" y1="70" x2="500" y2="70"/><line x1="0" y1="140" x2="500" y2="140"/>
+                            <line x1="0" y1="210" x2="500" y2="210"/><line x1="100" y1="0" x2="100" y2="280"/>
+                            <line x1="200" y1="0" x2="200" y2="280"/><line x1="300" y1="0" x2="300" y2="280"/>
+                            <line x1="400" y1="0" x2="400" y2="280"/>
+                        </g>
+                        <g stroke="#4a4a4a" stroke-width="1.4">
+                            <line x1="0" y1="140" x2="500" y2="140"/>
+                            <line x1="100" y1="0" x2="100" y2="280"/>
+                        </g>
+                        <polygon points="500,140 490,135 490,145" fill="#4a4a4a"/>
+                        <polygon points="100,0 95,10 105,10" fill="#4a4a4a"/>
+                        <text x="505" y="144" font-size="13" fill="#4a4a4a" font-style="italic">x</text>
+                        <text x="96" y="14" font-size="13" fill="#4a4a4a" font-style="italic">y</text>
+                        <g font-size="10" fill="#666" text-anchor="middle">
+                            <text x="0" y="158">-2</text><text x="50" y="158">-1</text><text x="100" y="158">0</text>
+                            <text x="150" y="158">1</text><text x="200" y="158">2</text><text x="250" y="158">3</text>
+                            <text x="300" y="158">4</text><text x="350" y="158">5</text><text x="400" y="158">6</text><text x="450" y="158">7</text>
+                        </g>
+                        <g font-size="10" fill="#666" text-anchor="end">
+                            <text x="94" y="93">1</text><text x="94" y="143">0</text><text x="94" y="193">-1</text>
+                            <text x="94" y="243">-2</text><text x="94" y="293">-3</text><text x="94" y="43">2</text>
+                        </g>
+                        <line x1="0" y1="90" x2="500" y2="90" stroke="#b8944e" stroke-width="1.5" stroke-dasharray="10,5" opacity="0.8"/>
+                        <text x="470" y="82" font-size="10" fill="#b8944e" font-style="italic">y = 1</text>
+                        <line x1="0" y1="0" x2="0" y2="280" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="8,5" opacity="0.75"/>
+                        <line x1="200" y1="0" x2="200" y2="280" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="8,5" opacity="0.75"/>
+                        <text x="204" y="16" font-size="10" fill="#c0392b">x = 2</text>
+                        <text x="4" y="16" font-size="10" fill="#c0392b">x = -3</text>
+                        <circle cx="50" cy="140" r="4" fill="#2e7d32"/><text x="46" y="155" font-size="10" fill="#2e7d32">(-1,0)</text>
+                        <circle cx="0" cy="140" r="4" fill="#2e7d32"/><text x="-4" y="155" font-size="10" fill="#2e7d32">(-2,0)</text>
+                        <circle cx="100" cy="146.67" r="4" fill="#1565c0"/><text x="104" y="152" font-size="10" fill="#1565c0">(0, -1/3)</text>
+
+                        <!-- Curve -->
+                        <g clip-path="url(#clipGraph)" fill="none" stroke="#1a3c5e" stroke-width="2.2" stroke-linecap="round">
+                            <!-- left branch (x < -3) -->
+                            <polyline points="0,92 5,98 10,108 15,126 18,148 20,168 22,200 23,230 24,265"/>
+                            <!-- middle branch (-3 < x < 2) -->
+                            <polyline points="27,270 30,240 33,210 36,185 40,160 44,145 48,140 50,140 55,140 60,140 65,142 70,144 80,146 90,147 100,146.67 110,146 120,144 130,142 140,138 150,132 160,122 170,108 175,98 180,86 185,70 188,52 190,30 192,10 194,-10 196,-40 198,-80 199,-130 199.5,-180"/>
+                            <!-- right branch (x > 2) -->
+                            <polyline points="201,280 203,230 206,180 210,140 215,112 220,98 230,88 240,84 260,80 280,78 310,76 350,76 390,78 430,80 460,82 490,84 500,85"/>
+                        </g>
+                    </svg>
+                    <p class="graph-caption">Graph of $r(x)=\frac{(x+1)(x+2)}{(x-2)(x+3)}$ – Vertical asymptotes at $x=-3$ and $x=2$, horizontal asymptote $y=1$.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Question 7 -->
+        <article class="question-card">
+            <div class="question-header">
+                <span class="question-number">7</span>
+                <h2>Matrix Analysis</h2>
+            </div>
+            <div class="card-body">
+                <div class="original-question">
+                    <p>Given $A = \left[ \begin{array}{ccc}3 & 2 & -6\\ -9 & 1 & -7\\ 5 & 0 & 12 \end{array} \right]$ compute the trace, transpose, co-factor matrix, determinant, inverse (if any) of $A$. Check if or whether $A$ is symmetric or not. Write $A$ as a sum of symmetric and skew symmetric matrices.</p>
+                </div>
+                <span class="solution-label">Solution</span>
+                <p><strong>Trace:</strong> $3+1+12 = \boxed{16}$</p>
+                <p><strong>Transpose:</strong> $A^T = \begin{bmatrix} 3 & -9 & 5 \\ 2 & 1 & 0 \\ -6 & -7 & 12 \end{bmatrix}$</p>
+                <p><strong>Determinant:</strong> Expand row 1: $$3(12) -2((-9)(12)-(-7)(5)) -6((-9)(0)-5) = 36 +146 +30 = \boxed{212}$$</p>
+                <p><strong>Cofactor matrix:</strong> $C = \begin{bmatrix} 12 & 73 & -5 \\ -24 & 66 & 10 \\ -8 & 75 & 21 \end{bmatrix}$</p>
+                <p><strong>Adjugate:</strong> $C^T = \begin{bmatrix} 12 & -24 & -8 \\ 73 & 66 & 75 \\ -5 & 10 & 21 \end{bmatrix}$</p>
+                <p><strong>Inverse:</strong> $A^{-1} = \frac{1}{212}\begin{bmatrix} 12 & -24 & -8 \\ 73 & 66 & 75 \\ -5 & 10 & 21 \end{bmatrix}$</p>
+                <p><strong>Symmetric?</strong> $A \neq A^T$ → <strong>not symmetric</strong>.</p>
+                <p><strong>Decomposition $A = S + K$:</strong></p>
+                <p>$S = \frac{A+A^T}{2} = \begin{bmatrix} 3 & -7/2 & -1/2 \\ -7/2 & 1 & -7/2 \\ -1/2 & -7/2 & 12 \end{bmatrix}$</p>
+                <p>$K = \frac{A-A^T}{2} = \begin{bmatrix} 0 & 11/2 & -11/2 \\ -11/2 & 0 & -7/2 \\ 11/2 & 7/2 & 0 \end{bmatrix}$</p>
+            </div>
+        </article>
+
+        <!-- Question 8 (CORRECTED LIMIT) -->
+        <article class="question-card">
+            <div class="question-header">
+                <span class="question-number">8</span>
+                <h2>Limit Evaluation </h2>
+            </div>
+            <div class="card-body">
+                <div class="original-question">
+                    <p>Compute the limit of $$\lim_{x\to -2}\frac{4 - x^{2}}{x^{2} + x - 2}$$</p>
+                </div>
+                <span class="solution-label">Solution</span>
+                <p>Direct substitution yields $\frac{0}{0}$, so we factor and simplify.</p>
+                <p><strong>Numerator:</strong> $4 - x^2 = (2-x)(2+x)$</p>
+                <p><strong>Denominator:</strong> $x^2 + x - 2 = (x+2)(x-1)$</p>
+                <p>Therefore, for $x \neq -2$:
+                    $$\frac{4-x^2}{x^2+x-2} = \frac{(2-x)(2+x)}{(x+2)(x-1)} = \frac{2-x}{x-1}$$
+                </p>
+                <p>Now evaluate the limit of the simplified expression:
+                    $$\lim_{x\to -2} \frac{2-x}{x-1} = \frac{2 - (-2)}{-2 - 1} = \frac{4}{-3} = -\frac{4}{3}$$
+                </p>
+                <p class="highlight-box">
+                    The limit exists and equals $\boxed{-\dfrac{4}{3}}$. The original function has a removable discontinuity (a hole) at $x = -2$.
+                </p>
+            </div>
+        </article>
+
+        <!-- Question 9 -->
+        <article class="question-card">
+            <div class="question-header">
+                <span class="question-number">9</span>
+                <h2>Curve Sketching</h2>
+            </div>
+            <div class="card-body">
+                <div class="original-question">
+                    <p>Given $f(x) = \frac{1}{4} x^{4} - \frac{9}{2} x^{2} - 50$ , determine the critical points; inflection numbers; intervals on which $f$ is increasing, decreasing; intervals where the graph of $f$ is concave upward, concave downward; and extreme value of $f$.</p>
+                </div>
+                <span class="solution-label">Solution</span>
+                <p><strong>$f'(x) = x^3 - 9x = x(x-3)(x+3)$</strong></p>
+                <ul>
+                    <li>Critical points: $x=-3,0,3$.</li>
+                    <li>Increasing on $(-3,0)\cup(3,\infty)$; decreasing on $(-\infty,-3)\cup(0,3)$.</li>
+                    <li>Local minima at $x=\pm3$: $f(\pm3) = -70.25$.</li>
+                    <li>Local maximum at $x=0$: $f(0) = -50$.</li>
+                </ul>
+                <p><strong>$f''(x) = 3x^2 - 9 = 3(x^2-3)$</strong></p>
+                <ul>
+                    <li>Inflection numbers: $x = \pm\sqrt{3}$.</li>
+                    <li>Concave up on $(-\infty,-\sqrt3)\cup(\sqrt3,\infty)$; concave down on $(-\sqrt3,\sqrt3)$.</li>
+                    <li>Inflection points: $(\pm\sqrt3,\,-61.25)$.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Question 10 -->
+        <article class="question-card">
+            <div class="question-header">
+                <span class="question-number">10</span>
+                <h2>Integration</h2>
+            </div>
+            <div class="card-body">
+                <div class="original-question">
+                    <p>Evaluate the following integrals:</p>
+                    <p>A. $\displaystyle\int \frac{x^{2} + x - 3}{(x - 1)(x - 2)(x + 1)}\,dx$</p>
+                    <p>B. $\displaystyle\int \frac{x + 2}{\sqrt[3]{x - 3}}\,dx$</p>
+                </div>
+                <span class="solution-label">Solution</span>
+                <p><strong>A.</strong> Partial fractions: $$\frac{x^2+x-3}{(x-1)(x-2)(x+1)} = \frac{1/2}{x-1} + \frac{1}{x-2} - \frac{1/2}{x+1}$$</p>
+                <p>$$\int = \boxed{\frac12\ln|x-1| + \ln|x-2| - \frac12\ln|x+1| + C}$$</p>
+                <hr style="margin:1.2rem 0;border-color:#e0dcd5;">
+                <p><strong>B.</strong> Substitute $u = x-3$ ($x = u+3$, $dx=du$):</p>
+                <p>$$\int \frac{u+5}{\sqrt[3]{u}}\,du = \int (u^{2/3} + 5u^{-1/3})\,du = \frac{3}{5}u^{5/3} + \frac{15}{2}u^{2/3} + C$$</p>
+                <p>$$= \boxed{\frac{3}{5}(x-3)^{5/3} + \frac{15}{2}(x-3)^{2/3} + C}$$</p>
+            </div>
+        </article>
+
+    </main>
+
+    <footer class="footer">
+        <p>Kiya Mathematics Assignment &middot; All 10 Questions Solved</p>
+        <p style="margin-top:0.3rem;opacity:0.6;">Solutions rendered with precision and clarity</p>
+    </footer>
+
+</body>
+</html>
